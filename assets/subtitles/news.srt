@@ -1,0 +1,19 @@
+1
+00:00:00,800 --> 00:00:04,500
+Here are today's top headlines.
+下面是今天的新闻要点。
+
+2
+00:00:04,700 --> 00:00:08,800
+Experts say the trend is accelerating.
+专家表示这一趋势正在加速。
+
+3
+00:00:09,000 --> 00:00:13,200
+Let's break down what it means for you.
+我们来拆解它对你意味着什么。
+
+4
+00:00:13,400 --> 00:00:17,500
+Stay tuned for more updates.
+请继续关注后续更新。

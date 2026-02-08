@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Learning · UI UX Pro Max</title>
+  <style>
+    :root{
+      --bg: #F8FAFC;
+      --panel: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, .10);
+      --shadow: 0 12px 30px rgba(15, 23, 42, .08);
+      --shadow-sm: 0 8px 18px rgba(15, 23, 42, .06);
+      --primary: #2563EB;
+      --primary-2: #1D4ED8;
+      --focus: rgba(37, 99, 235, .22);
+      --success: #16A34A;
+      --danger: #DC2626;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --ring: 0 0 0 4px var(--focus);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(37,99,235,.10), transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(99,102,241,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a{color:inherit}
+
+    .app{
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(99,102,241,.95));
+      box-shadow: 0 10px 24px rgba(37,99,235,.20);
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset: 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.25);
+      backdrop-filter: blur(8px);
+    }
+
+    .title-wrap{min-width:0}
+    .title{
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      margin:0;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .subtitle{
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .top-actions{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex: 0 0 auto;
+    }
+
+    /* 后端连接状态指示灯 */
+    .status-indicator{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(15,23,42,.04);
+      border: 1px solid var(--border);
+    }
+    .dot{width:8px; height:8px; border-radius:50%; background:#94a3b8}
+    .dot.online{background:var(--success); box-shadow: 0 0 8px var(--success)}
+    .dot.offline{background:var(--danger); box-shadow: 0 0 8px var(--danger)}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.70);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 16px;
+      align-items:start;
+    }
+
+    .panel{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(248,250,252,.9), rgba(255,255,255,1));
+    }
+
+    .panel-header h2{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .2px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .video-wrap{
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    video{
+      width: 100%;
+      max-height: 58vh;
+      background: #0B1220;
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(2,6,23,.28);
+      outline: none;
+    }
+
+    .controls{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      align-items:center;
+    }
+
+    .group-label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.04);
+      border: 1px solid rgba(15,23,42,.06);
+    }
+
+    .btn, .seg button{
+      appearance:none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor:pointer;
+      transition: transform .06s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(15,23,42,.06);
+    }
+
+    .btn:hover, .seg button:hover{
+      border-color: rgba(37,99,235,.30);
+      box-shadow: 0 14px 26px rgba(37,99,235,.10);
+      transform: translateY(-1px);
+    }
+
+    .btn:active, .seg button:active{transform: translateY(0px)}
+
+    .btn:focus-visible, .seg button:focus-visible, .toggle:focus-visible, .chip:focus-visible, .subtitle-item:focus-visible{outline:none; box-shadow: var(--ring)}
+
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      color:#fff;
+      border-color: rgba(29,78,216,.60);
+      box-shadow: 0 16px 32px rgba(37,99,235,.20);
+    }
+
+    .btn.primary:hover{box-shadow: 0 20px 38px rgba(37,99,235,.26)}
+
+    .btn.danger{
+      background: rgba(220,38,38,.08);
+      border-color: rgba(220,38,38,.25);
+      color: var(--danger);
+      box-shadow: 0 10px 20px rgba(220,38,38,.10);
+    }
+
+    .btn.on{
+      border-color: rgba(37,99,235,.55);
+      background: rgba(37,99,235,.08);
+      box-shadow: 0 14px 26px rgba(37,99,235,.14);
+    }
+
+    .kbd{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(248,250,252,1);
+      color: rgba(15,23,42,.72);
+    }
+
+    .seg{
+      display:inline-flex;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow:hidden;
+      background: rgba(248,250,252,1);
+      box-shadow: 0 10px 20px rgba(15,23,42,.06);
+    }
+
+    .seg button{
+      border: none;
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 10px 12px;
+      background: transparent;
+    }
+    .seg button:last-child{border-right:none}
+
+    .seg button[aria-pressed="true"]{
+      background: rgba(37,99,235,.10);
+      color: var(--primary-2);
+    }
+
+    .meter{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(248,250,252,1);
+    }
+
+    .meter .meta{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .meter .meta .big{font-size: 13px; font-weight: 750; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .meter .meta .small{font-size: 12px; color: var(--muted)}
+
+    .toggle{
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,.06);
+      position:relative;
+      cursor:pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+      flex: 0 0 auto;
+    }
+
+    .toggle span{
+      position:absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(15,23,42,.14);
+      transition: left .18s ease, background .18s ease;
+    }
+
+    .toggle[aria-checked="true"]{
+      background: rgba(37,99,235,.22);
+      border-color: rgba(37,99,235,.35);
+    }
+
+    .toggle[aria-checked="true"] span{left: 21px; background: rgba(37,99,235,1)}
+
+    .subtitles{
+      display:flex;
+      flex-direction:column;
+      height: calc(58vh + 140px);
+      min-height: 520px;
+    }
+
+    .subtitle-list{
+      padding: 10px;
+      overflow:auto;
+      height: 100%;
+    }
+
+    .subtitle-item{
+      width: 100%;
+      text-align:left;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor:pointer;
+      transition: background .16s ease, border-color .16s ease, transform .06s ease;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      outline: none;
+    }
+
+    .subtitle-item:hover{
+      background: rgba(15,23,42,.03);
+      border-color: rgba(15,23,42,.06);
+    }
+
+    .subtitle-item:active{transform: translateY(1px)}
+
+    .subtitle-item .en{
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .subtitle-item .zh{
+      font-size: 13px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    .subtitle-item .ipa{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(15,23,42,.62);
+      line-height: 1.2;
+      display:none;
+    }
+
+    .subtitles[data-show-ipa="true"] .subtitle-item .ipa{display:block}
+
+    /* 字幕显示模式 */
+    #subtitlesPanel[data-caption-mode="en"] .subtitle-item .zh{display:none}
+    #subtitlesPanel[data-caption-mode="zh"] .subtitle-item .en-wrap{display:none}
+    #subtitlesPanel[data-caption-mode="dictation"] .subtitle-item .en-wrap,
+    #subtitlesPanel[data-caption-mode="dictation"] .subtitle-item .zh{display:none}
+    #subtitlesPanel[data-caption-mode="dictation"] .subtitle-item .dictation{display:block}
+
+    .en-wrap{display:flex; flex-direction:column; gap:6px}
+    .en-tokens{display:flex; flex-wrap:wrap; gap:0px; line-height: 1.5}
+    .word{
+      display:inline;
+      padding: 0 2px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor:pointer;
+      user-select:none;
+      transition: background .12s ease, border-color .12s ease;
+    }
+    .word:hover{
+      border-color: rgba(15, 23, 42, 0.15);
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .word.active-click{
+      border-color: rgba(37, 99, 235, 0.3);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .dictation{display:none}
+    .dictation input{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: #fff;
+      font-size: 13px;
+    }
+    .dictation .result{margin-top:6px; font-size: 12px; color: rgba(15,23,42,.70)}
+    .dictation .answer{margin-top:6px; font-size: 12px; color: rgba(37,99,235,.95); font-weight: 700}
+
+    /* 词卡与生词本 */
+    #wordPopover{
+      position: fixed;
+      inset: auto auto 24px 24px;
+      max-width: 360px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display:none;
+      z-index: 9998;
+    }
+    #wordPopover.show{display:block}
+
+    #vocabDrawer{
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(420px, 92vw);
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(10px);
+      border-left: 1px solid var(--border);
+      box-shadow: -18px 0 40px rgba(15,23,42,.10);
+      transform: translateX(110%);
+      transition: transform .22s ease;
+      z-index: 9998;
+      display:flex;
+      flex-direction:column;
+    }
+    #vocabDrawer.show{transform: translateX(0)}
+    #vocabDrawer header{padding: 14px 14px; margin:0; border-bottom:1px solid var(--border)}
+    #vocabList{padding: 12px; overflow:auto; flex:1}
+    .vocab-item{border:1px solid rgba(15,23,42,.10); border-radius:14px; padding:10px 10px; margin-bottom:10px}
+    .vocab-item .w{font-weight:800}
+    .vocab-item .m{color: var(--muted); font-size: 12px; margin-top:4px}
+
+    .mini-btn{padding:8px 10px; border-radius:12px; border:1px solid rgba(15,23,42,.12); background:#fff; cursor:pointer; font-weight:700}
+
+    .subtitle-item .time{
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(15,23,42,.52);
+    }
+
+    .subtitle-item.active{
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.2);
+      box-shadow: inset 4px 0 0 -1px var(--primary);
+    }
+    .subtitle-item.active .en{color: var(--primary); font-weight: 900}
+    .subtitle-item.active .zh{color: rgba(15,23,42,.82)}
+
+    .footer-hint{
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      background: rgba(248,250,252,1);
+    }
+
+    .chips{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .chip{
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text);
+      box-shadow: 0 10px 18px rgba(15,23,42,.06);
+      transition: box-shadow .18s ease, transform .06s ease, border-color .18s ease;
+    }
+
+    .chip:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.25); box-shadow: 0 14px 24px rgba(37,99,235,.10)}
+
+    .chip input{display:none}
+
+    @media (max-width: 1024px){
+      .layout{grid-template-columns: 1fr;}
+      .subtitles{height: auto; min-height: auto;}
+      video{max-height: 48vh;}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none !important; scroll-behavior:auto !important;}
+    }
+
+    /* 启动引导层 */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
+    #overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .overlay-content {
+      padding: 40px;
+      max-width: 400px;
+    }
+    .overlay-content h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .start-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .start-btn:hover {
+      transform: scale(1.05);
+      background: var(--primary-2);
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay" style="display:none">
+    <div class="overlay-content">
+      <div class="logo" style="margin: 0 auto 24px; width: 64px; height: 64px;"></div>
+      <h1>准备好开始了吗？</h1>
+      <p style="margin-bottom: 32px; opacity: 0.8;">点击下方按钮解锁视频画面与声音，开始精听练习。</p>
+      <button class="start-btn" id="startStudyBtn">开始学习</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title-wrap">
+          <p class="title" id="pageTitle">英语精听训练 · UI UX Pro Max</p>
+          <p class="subtitle" id="pageSubtitle">倍速 / 逐句跳转 / 单句循环 / A-B 复读 / 双语字幕点击跳转</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <!-- 后端连接状态指示灯 -->
+        <div class="status-indicator">
+          <div id="backendDot" class="dot"></div>
+          <span id="backendStatusText">后端离线</span>
+        </div>
+        <div class="pill" title="无需构建，直接用浏览器打开">
+          <span>本地可用</span>
+          <span class="kbd">HTML + JS</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout" aria-label="英语学习播放器">
+      <section class="panel" aria-label="视频播放与控制">
+        <div class="panel-header">
+          <h2>播放区</h2>
+          <div class="pill" id="statusPill" aria-live="polite">就绪</div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="video" controls preload="metadata" playsinline>
+            <source id="defaultVideoSource" src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4" />
+            你的浏览器不支持 HTML5 视频。
+          </video>
+
+          <div class="controls" aria-label="学习控制台">
+            <div class="row" aria-label="跳转控制">
+              <span class="group-label">跳转</span>
+              <button class="btn" id="prevBtn" type="button" title="上一句 (↑)">上一句 <span class="kbd">↑</span></button>
+              <button class="btn" id="nextBtn" type="button" title="下一句 (↓)">下一句 <span class="kbd">↓</span></button>
+              <button class="btn" id="replayBtn" type="button" title="重播当前句 (R)">重播 <span class="kbd">R</span></button>
+            </div>
+
+            <div class="row" aria-label="倍速控制">
+              <span class="group-label">倍速</span>
+              <div class="seg" role="group" aria-label="播放速度">
+                <button type="button" class="speed" data-rate="0.9" aria-pressed="false">0.9x</button>
+                <button type="button" class="speed" data-rate="1" aria-pressed="true">1x</button>
+                <button type="button" class="speed" data-rate="1.25" aria-pressed="false">1.25x</button>
+                <button type="button" class="speed" data-rate="1.5" aria-pressed="false">1.5x</button>
+              </div>
+            </div>
+
+            <div class="row" aria-label="模式控制">
+              <span class="group-label">模式</span>
+              <button class="btn" id="loopSentenceBtn" type="button" aria-pressed="false" title="单句循环 (L)">单句循环 <span class="kbd">L</span></button>
+              <button class="btn" id="abSetABtn" type="button" title="设置 A 点 (A)">设 A <span class="kbd">A</span></button>
+              <button class="btn" id="abSetBBtn" type="button" title="设置 B 点 (B)">设 B <span class="kbd">B</span></button>
+              <button class="btn" id="abToggleBtn" type="button" aria-pressed="false" title="A-B 复读开关 (T)">A-B 复读 <span class="kbd">T</span></button>
+              <button class="btn" id="abClearBtn" type="button" title="清除 A/B (C)">清除 <span class="kbd">C</span></button>
+            </div>
+
+            <div class="meter" aria-label="当前句信息">
+              <div class="meta">
+                <div class="big" id="nowLine">当前句：-</div>
+                <div class="small" id="nowTime">时间：-</div>
+              </div>
+              <div class="row" style="gap:10px; flex-wrap:nowrap">
+                <div style="display:flex; align-items:center; gap:10px">
+                  <span class="group-label" title="字幕中显示音标">音标</span>
+                  <button class="toggle" id="ipaToggle" type="button" role="switch" aria-checked="false" aria-label="音标显示开关">
+                    <span aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" aria-label="资源与生成">
+              <span class="group-label">资源</span>
+              <label class="chip" title="选择本地视频文件（也用于上传到后端生成字幕）">
+                <input id="fileInput" type="file" accept="video/*" />
+                选择本地视频
+              </label>
+              <label class="chip" title="导入字幕文件（SRT）">
+                <input id="srtInput" type="file" accept=".srt,text/plain" />
+                导入字幕（SRT）
+              </label>
+              <button class="btn primary" id="aiGenerateBtn" type="button" title="上传到本地后端并自动生成双语字幕">AI 生成双语字幕</button>
+              <button class="btn" id="aiExportSrtBtn" type="button" title="从后端导出 SRT" disabled>导出 SRT</button>
+              <button class="btn" id="aiExportVttBtn" type="button" title="从后端导出 VTT" disabled>导出 VTT</button>
+              <button class="btn" id="aiSaveBtn" type="button" title="保存当前字幕到后端" disabled>保存字幕</button>
+              <button class="btn danger" id="resetBtn" type="button" title="重置状态">重置</button>
+            </div>
+
+            <div class="meter" id="aiMeter" aria-label="AI 生成进度" style="display:none">
+              <div class="meta">
+                <div class="big" id="aiStatus">AI：待开始</div>
+                <div class="small" id="aiDetail">—</div>
+              </div>
+              <div style="min-width:180px; width: 38%; max-width: 320px">
+                <div style="height:10px; border-radius:999px; background: rgba(15,23,42,.08); overflow:hidden; border:1px solid rgba(15,23,42,.10)">
+                  <div id="aiBar" style="height:100%; width:0%; background: linear-gradient(90deg, rgba(37,99,235,1), rgba(99,102,241,1));"></div>
+                </div>
+                <div style="margin-top:6px; font-family: var(--mono); font-size: 11px; color: rgba(15,23,42,.62); display:flex; justify-content:space-between; gap:8px">
+                  <span id="aiPct">0%</span>
+                  <span id="uploadPct">上传 0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel subtitles" id="subtitlesPanel" data-show-ipa="false" aria-label="双语字幕区">
+        <div class="panel-header">
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <h2>双语字幕</h2>
+            <div class="row" style="gap:8px">
+              <span class="group-label">模式</span>
+              <select id="captionMode" class="btn" style="padding:8px 10px; box-shadow:none">
+                <option value="both">中英对照</option>
+                <option value="en">仅英文</option>
+                <option value="zh">仅中文</option>
+                <option value="dictation">听写模式</option>
+              </select>
+              <button class="btn" id="openVocabBtn" type="button" style="box-shadow:none">生词本</button>
+            </div>
+          </div>
+          <div class="pill" id="subtitleMeta">0 句</div>
+        </div>
+        <div class="subtitle-list" id="subtitleList" role="list"></div>
+        <div class="footer-hint">
+          <span>点击字幕跳转到对应时间点</span>
+          <span class="kbd">Space 播放/暂停</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="wordPopover" role="dialog" aria-label="单词释义">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px">
+      <div>
+        <div style="font-weight:900; font-size:16px" id="wpWord">-</div>
+        <div style="font-family: var(--mono); font-size:12px; color: rgba(15,23,42,.62); margin-top:4px" id="wpIpa">/ /</div>
+        <div style="color: var(--muted); font-size:13px; margin-top:6px" id="wpMeaning">-</div>
+      </div>
+      <button class="mini-btn" id="wpCloseBtn" type="button">关闭</button>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px">
+      <button class="btn primary" id="wpAddBtn" type="button" style="padding:10px 12px; box-shadow:none">加入生词本</button>
+      <button class="btn" id="wpRemoveBtn" type="button" style="padding:10px 12px; box-shadow:none">移除</button>
+    </div>
+  </div>
+
+  <div id="vocabDrawer" aria-label="生词本">
+    <header>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <div style="font-weight:900">生词本</div>
+        <div style="display:flex; gap:8px">
+          <button class="mini-btn" id="vocabExportBtn" type="button">导出JSON</button>
+          <button class="mini-btn" id="vocabCloseBtn" type="button">关闭</button>
+        </div>
+      </div>
+      <div style="color: var(--muted); font-size: 12px; margin-top:6px" id="vocabMeta">0 个</div>
+    </header>
+    <div id="vocabList"></div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    const video = $('#video');
+    const statusPill = $('#statusPill');
+    const subtitleList = $('#subtitleList');
+    const subtitleMeta = $('#subtitleMeta');
+    const subtitlesPanel = $('#subtitlesPanel');
+
+    const prevBtn = $('#prevBtn');
+    const nextBtn = $('#nextBtn');
+    const replayBtn = $('#replayBtn');
+    const loopSentenceBtn = $('#loopSentenceBtn');
+
+    const abSetABtn = $('#abSetABtn');
+    const abSetBBtn = $('#abSetBBtn');
+    const abToggleBtn = $('#abToggleBtn');
+    const abClearBtn = $('#abClearBtn');
+
+    const ipaToggle = $('#ipaToggle');
+    const fileInput = $('#fileInput');
+    const srtInput = $('#srtInput');
+    const resetBtn = $('#resetBtn');
+
+    const aiGenerateBtn = $('#aiGenerateBtn');
+    const aiExportSrtBtn = $('#aiExportSrtBtn');
+    const aiExportVttBtn = $('#aiExportVttBtn');
+    const aiSaveBtn = $('#aiSaveBtn');
+    const aiMeter = $('#aiMeter');
+    const aiStatus = $('#aiStatus');
+    const aiDetail = $('#aiDetail');
+    const aiBar = $('#aiBar');
+    const aiPct = $('#aiPct');
+    const uploadPct = $('#uploadPct');
+
+    const BACKEND = 'http://localhost:8000';
+    const MAX_BYTES = 2 * 1024 * 1024 * 1024;
+
+    let currentTaskId = null;
+
+    function showAiMeter(show){
+      aiMeter.style.display = show ? '' : 'none';
+    }
+
+    function setAiProgress(pct, detail){
+      const v = clamp(Number(pct) || 0, 0, 100);
+      aiBar.style.width = `${v}%`;
+      aiPct.textContent = `${Math.round(v)}%`;
+      if (detail != null) aiDetail.textContent = String(detail);
+    }
+
+    function setUploadProgress(pct){
+      const v = clamp(Number(pct) || 0, 0, 100);
+      uploadPct.textContent = `上传 ${Math.round(v)}%`;
+    }
+
+    const captionMode = $('#captionMode');
+    const openVocabBtn = $('#openVocabBtn');
+    const vocabDrawer = $('#vocabDrawer');
+    const vocabCloseBtn = $('#vocabCloseBtn');
+    const vocabExportBtn = $('#vocabExportBtn');
+    const vocabList = $('#vocabList');
+    const vocabMeta = $('#vocabMeta');
+
+    const wordPopover = $('#wordPopover');
+    const wpWord = $('#wpWord');
+    const wpIpa = $('#wpIpa');
+    const wpMeaning = $('#wpMeaning');
+    const wpCloseBtn = $('#wpCloseBtn');
+    const wpAddBtn = $('#wpAddBtn');
+    const wpRemoveBtn = $('#wpRemoveBtn');
+
+    const nowLine = $('#nowLine');
+    const nowTime = $('#nowTime');
+    const pageTitle = $('#pageTitle');
+    const pageSubtitle = $('#pageSubtitle');
+
+    const backendDot = $('#backendDot');
+    const backendStatusText = $('#backendStatusText');
+
+    function updateBackendUI(isOnline) {
+      if (backendDot && backendStatusText) {
+        backendDot.className = `dot ${isOnline ? 'online' : 'offline'}`;
+        backendStatusText.textContent = isOnline ? '后端在线' : '后端离线';
+      }
+    }
+
+    async function checkBackendStatus() {
+      try {
+        const res = await fetch(`${BACKEND}/api/health`, { mode: 'cors' }).catch(() => ({ ok: false }));
+        updateBackendUI(res.ok);
+      } catch (e) {
+        updateBackendUI(false);
+      }
+    }
+
+    checkBackendStatus();
+    setInterval(checkBackendStatus, 3000);
+
+    function showSubtitleLoading(msg = '正在同步双语字幕...') {
+      subtitleList.innerHTML = `
+        <div style="padding: 40px 20px; text-align: center; color: var(--muted)">
+          <div class="logo" style="width:40px; height:40px; margin: 0 auto 16px; opacity: 0.5; animation: pulse 1.5s infinite"></div>
+          <div style="font-weight: 700; font-size: 14px" id="loadingStatusText">${msg}</div>
+        </div>
+      `;
+      subtitleMeta.textContent = '准备中';
+    }
+
+    function showSubtitleError(msg, tip) {
+      subtitleList.innerHTML = `
+        <div style="padding: 40px 20px; text-align: center; color: var(--danger)">
+          <div style="font-size: 40px; margin-bottom: 16px">⚠️</div>
+          <div style="font-weight: 800; font-size: 16px; margin-bottom: 8px">${msg}</div>
+          <div style="font-size: 13px; color: var(--muted); line-height: 1.6; word-break: break-all">${tip}</div>
+          <button class="btn primary" style="margin-top: 20px" onclick="location.reload()">重新尝试</button>
+        </div>
+      `;
+      subtitleMeta.textContent = '加载中断';
+    }
+
+    const state = {
+      lines: [],
+      activeIndex: -1,
+      loopSentence: false,
+      ab: {
+        a: null,
+        b: null,
+        enabled: false,
+      },
+      raf: null,
+      lastHighlight: -1,
+      captionMode: localStorage.getItem('captionMode_v1') || 'both',
+      vocab: JSON.parse(localStorage.getItem('vocabBook_v1') || '{}'),
+      lastTime: Number(localStorage.getItem('lastTime_v1') || 0),
+      lastTaskId: localStorage.getItem('lastTaskId_v1') || null
+    };
+
+    function saveState() {
+      localStorage.setItem('captionMode_v1', state.captionMode);
+      localStorage.setItem('vocabBook_v1', JSON.stringify(state.vocab));
+      localStorage.setItem('lastTime_v1', video.currentTime);
+      if (currentTaskId) localStorage.setItem('lastTaskId_v1', currentTaskId);
+    }
+
+    setInterval(() => {
+      if (!video.paused) {
+        localStorage.setItem('lastTime_v1', video.currentTime);
+      }
+    }, 3000);
+
+    function setCaptionMode(mode) {
+      state.captionMode = mode;
+      subtitlesPanel.setAttribute('data-caption-mode', mode);
+      captionMode.value = mode;
+      saveState();
+    }
+
+    async function smartLoadSubtitle(targetUrl, videoUrl) {
+      if (!targetUrl) return false;
+      showSubtitleLoading();
+      try {
+        const res = await fetch(targetUrl);
+        if (res.ok) {
+          const text = await res.text();
+          const lines = parseSrt(text);
+          if (lines.length > 0) {
+            setLines(lines);
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn('直接 fetch 被拦截，尝试后端代理...', e);
+      }
+      try {
+        const res = await fetch(`${BACKEND}/api/read-local`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file_path: targetUrl })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const lines = parseSrt(data.content);
+          if (lines.length > 0) {
+            setLines(lines);
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn('后端代理读取失败:', e);
+      }
+      return false;
+    }
+
+    async function initFromUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const videoUrl = params.get('v');
+      const srtUrl = params.get('s');
+      const enTitle = params.get('en');
+      const zhTitle = params.get('zh');
+      const level = params.get('lvl');
+      const duration = params.get('dur');
+
+      if (!videoUrl) return false;
+
+      setStatus('正在从首页加载资源...');
+
+      if (enTitle && zhTitle) {
+        if (pageTitle) pageTitle.textContent = enTitle;
+        if (pageSubtitle) pageSubtitle.textContent = `${zhTitle} · ${level || ''} · ${duration || ''}`;
+      }
+
+      video.pause();
+      video.removeAttribute('src');
+      video.innerHTML = '';
+      video.load();
+      video.src = videoUrl;
+      video.load();
+
+      localStorage.setItem('lastTime_v1', '0');
+      localStorage.setItem('lastIndex_v1', '-1');
+      video.currentTime = 0;
+
+      let subtitleLoaded = false;
+      const guessSrtUrl = videoUrl ? `assets/subtitles/${videoUrl.split('/').pop().split('.')[0]}.srt` : null;
+      const targets = [srtUrl, guessSrtUrl].filter(Boolean);
+
+      // 核心修复：强制执行 AI 自动分析生成字幕，不再信任本地 assets/subtitles/*.srt 这种可能只有几句的残留文件
+      subtitleLoaded = false;
+      
+      // 仍然尝试静默探测一下，如果后端已经有现成的 taskId 缓存，则优先加载
+      const key = getVideoKeyFromUrl(videoUrl);
+      const cached = localStorage.getItem(`taskId_by_video_v1:${key}`);
+      if (cached) {
+        try {
+          currentTaskId = cached;
+          showSubtitleLoading('发现已生成字幕，正在载入...');
+          subtitleLoaded = await loadSubtitlesFromBackend(cached).then(() => true).catch(() => false);
+        } catch {
+          localStorage.removeItem(`taskId_by_video_v1:${key}`);
+        }
+      }
+
+      if (!subtitleLoaded) {
+        // 进入就直接开始“自动生成符合视频内容的完整双语字幕”
+        await autoAnalyzeByUploadingVideo(videoUrl);
+      }
+
+      return true;
+    }
+
+    async function ensureBackendOnline() {
+      try {
+        const res = await fetch(`${BACKEND}/api/health`, { mode: 'cors' });
+        return !!res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function getVideoKeyFromUrl(videoUrl) {
+      try {
+        const u = new URL(videoUrl, window.location.href);
+        return u.pathname;
+      } catch {
+        return String(videoUrl || '');
+      }
+    }
+
+    function isProbablyShortSubtitle(lines, videoEl) {
+      if (!Array.isArray(lines) || !lines.length) return true;
+      const lastEnd = Number(lines[lines.length - 1].end);
+      if (!Number.isFinite(lastEnd)) return true;
+      const duration = Number(videoEl && videoEl.duration);
+      if (!Number.isFinite(duration) || duration <= 0) return false;
+      // 小于 10% 时长或最后一句结束小于 60 秒，都认为字幕可能只是片头/样例
+      return lastEnd < Math.min(duration * 0.1, 60);
+    }
+
+    async function autoAnalyzeByUploadingVideo(videoUrl) {
+      const backendOk = await ensureBackendOnline();
+      if (!backendOk) {
+        showSubtitleError('后端离线，无法自动生成字幕', '请先启动本地后端（localhost:8000），然后刷新页面重试。');
+        return false;
+      }
+
+      const key = getVideoKeyFromUrl(videoUrl);
+      const cached = localStorage.getItem(`taskId_by_video_v1:${key}`);
+      if (cached) {
+        try {
+          currentTaskId = cached;
+          showSubtitleLoading('发现已生成字幕，正在载入...');
+          showAiMeter(true);
+          aiStatus.textContent = 'AI：载入中';
+          setAiProgress(90, '正在从后端加载字幕…');
+          await loadSubtitlesFromBackend(cached);
+          setStatus('已载入已生成字幕');
+          return true;
+        } catch {
+          localStorage.removeItem(`taskId_by_video_v1:${key}`);
+        }
+      }
+
+      // 尝试拉取视频文件（用于上传分析）
+      let blob;
+      try {
+        const res = await fetch(videoUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        blob = await res.blob();
+        
+        // 如果 fetch 成功，走原来的上传流程
+        const filename = (videoUrl.split('/').pop() || 'video.mp4').split('?')[0] || 'video.mp4';
+        const file = new File([blob], filename, { type: blob.type || 'video/mp4' });
+        return await uploadAndPoll(file, key);
+      } catch (e) {
+        console.warn('浏览器 fetch 失败（可能是 file:// 限制），尝试后端直接读取分析...', e);
+        // 如果 fetch 失败（常见于 file://），则尝试让后端按相对路径直接读取
+        return await analyzeByLocalPathProxy(videoUrl, key);
+      }
+    }
+
+    async function uploadAndPoll(file, key) {
+      try {
+        const taskId = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', `${BACKEND}/api/upload`);
+          xhr.timeout = 30 * 60 * 1000;
+          xhr.upload.onprogress = (e) => {
+            if (e.lengthComputable) {
+              const pct = (e.loaded / e.total) * 100;
+              setUploadProgress(pct);
+              if (pct > 0) setAiProgress(2, '上传中…');
+            }
+          };
+          xhr.onerror = () => reject(new Error('上传失败：网络错误'));
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              const json = JSON.parse(xhr.responseText);
+              resolve(json.task_id);
+            } else {
+              reject(new Error(`上传失败：HTTP ${xhr.status}`));
+            }
+          };
+          const form = new FormData();
+          form.append('file', file, file.name);
+          xhr.send(form);
+        });
+
+        currentTaskId = taskId;
+        localStorage.setItem(`taskId_by_video_v1:${key}`, taskId);
+        aiStatus.textContent = 'AI：处理中';
+        setAiProgress(5, '已上传，开始处理…');
+        await pollTask(taskId);
+        await loadSubtitlesFromBackend(taskId);
+        setAiProgress(100, '完成');
+        setStatus('AI 字幕整理完成，已自动载入（建议点击「导出 SRT」并放入 assets/subtitles 以跨设备复用）');
+        return true;
+      } catch (e) {
+        showSubtitleError('自动生成字幕失败', e.message);
+        return false;
+      }
+    }
+
+    async function analyzeByLocalPathProxy(videoUrl, key) {
+      // 这里的思路是：既然浏览器读不到，我们把路径传给后端，让后端去猜/找这个文件
+      // 假设后端在项目根目录运行，它可以访问 assets/videos/...
+      showSubtitleLoading('正在请求后端直接读取视频进行分析...');
+      aiStatus.textContent = 'AI：路径分析';
+      setAiProgress(10, '正在尝试定位本地文件…');
+
+      try {
+        const res = await fetch(`${BACKEND}/api/analyze-local`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file_path: videoUrl }) 
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || `HTTP ${res.status}`);
+        }
+
+        const task = await res.json();
+        currentTaskId = task.task_id;
+        localStorage.setItem(`taskId_by_video_v1:${key}`, currentTaskId);
+        
+        await pollTask(currentTaskId);
+        await loadSubtitlesFromBackend(currentTaskId);
+        setStatus('AI 字幕分析完成（本地路径）');
+        return true;
+      } catch (e) {
+        showSubtitleError('后端无法读取该视频文件', `路径：${videoUrl}<br><br>原因：${e.message}<br><br>提示：请确保后端在项目根目录下启动，或者手动点击「选择本地视频」进行分析。`);
+        return false;
+      }
+    }
+
+    async function autoAnalyzeLocal(fileUrl) {
+      let cleanPath = fileUrl;
+      try {
+        if (fileUrl.startsWith('file://')) {
+          let rawPath = fileUrl.replace(/^file:\/\/\/?/, '');
+          cleanPath = decodeURIComponent(rawPath);
+          if (!cleanPath.startsWith('/') && !cleanPath.includes(':')) {
+            cleanPath = '/' + cleanPath;
+          }
+        } else if (fileUrl.startsWith('http')) {
+          const urlObj = new URL(fileUrl);
+          if (urlObj.hostname === 'localhost' || urlObj.hostname === '127.0.0.1') {
+            cleanPath = decodeURIComponent(urlObj.pathname.substring(1));
+          }
+        }
+      } catch (e) {
+        console.error('路径清洗异常:', e);
+      }
+
+      console.log('[AI 分析启动] 物理路径:', cleanPath);
+      showSubtitleLoading('AI 正在实时听写并整理双语字幕...');
+      showAiMeter(true);
+      aiStatus.textContent = 'AI：分析中';
+      setAiProgress(0, '正在读取视频音轨…');
+
+      try {
+        const res = await fetch(`${BACKEND}/api/analyze-local`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file_path: cleanPath })
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || `HTTP ${res.status}`);
+        }
+
+        const task = await res.json();
+        currentTaskId = task.task_id;
+        
+        await pollTask(currentTaskId);
+        await loadSubtitlesFromBackend(currentTaskId);
+        setStatus('AI 字幕整理完成，已自动载入');
+      } catch (e) {
+        console.error('自动分析失败:', e);
+        showSubtitleError('AI 自动整理中断', `<b>失败原因:</b> ${e.message}<br><br>建议检查后端终端输出的物理路径是否正确。`);
+        aiStatus.textContent = 'AI：中断';
+      }
+    }
+
+
+    function parseSrtTime(ts){
+      const m = ts.trim().match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{1,3})/);
+      if (!m) return NaN;
+      const hh = Number(m[1]);
+      const mm = Number(m[2]);
+      const ss = Number(m[3]);
+      const ms = Number(m[4].padEnd(3, '0'));
+      return hh * 3600 + mm * 60 + ss + ms / 1000;
+    }
+
+    function parseSrt(text){
+      const raw = text.replace(/\r/g,'').trim();
+      if (!raw) return [];
+      const blocks = raw.split(/\n\s*\n+/);
+      const lines = [];
+      for (const block of blocks){
+        const rows = block.split('\n').map(s=>s.trimEnd());
+        if (rows.length < 2) continue;
+        let i = 0;
+        if (/^\d+$/.test(rows[0].trim())) i = 1;
+        const timeRow = rows[i];
+        const timeRe = new RegExp(String.raw`\s*(\d{2}:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{1,3})`);
+        const timeMatch = timeRow && timeRow.match(timeRe);
+        if (!timeMatch) continue;
+        const start = parseSrtTime(timeMatch[1]);
+        const end = parseSrtTime(timeMatch[2]);
+        if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+        const textRows = rows.slice(i+1).filter(Boolean);
+        if (!textRows.length) continue;
+        const en = (textRows[0] || '').replace(/<[^>]*>/g,'').trim();
+        const zh = (textRows[1] || '').replace(/<[^>]*>/g,'').trim();
+        let ipa = '';
+        const ipaMatch = en.match(/\[ipa\](.*?)\[\/ipa\]/i);
+        if (ipaMatch){ ipa = ipaMatch[1].trim(); }
+        lines.push({ start, end, en: en.replace(/\[ipa\].*?\[\/ipa\]/ig,'').trim(), zh, ipa });
+      }
+      return lines;
+    }
+
+    function fmtTime(t){
+      if (!Number.isFinite(t)) return '-';
+      const m = Math.floor(t / 60);
+      const s = Math.floor(t % 60);
+      const ms = Math.floor((t - Math.floor(t)) * 1000);
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;
+    }
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+    function setStatus(text){ statusPill.textContent = text; }
+
+    function setLines(lines){
+      state.lines = lines.slice().sort((a,b)=>a.start-b.start);
+      subtitleMeta.textContent = `${state.lines.length} 句`;
+      renderSubtitles();
+      if (state.lines.length){
+        setActiveIndex(0, { seek: false, scroll: true });
+      } else {
+        setActiveIndex(-1, { seek: false, scroll: false });
+      }
+    }
+
+    function normalizeTextForCompare(s){
+      return (s || '').toLowerCase().replace(/\u2019/g, "'").replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function tokenizeEnglish(s){
+      return (s || '').split(/(\s+)/).filter(t => t.length);
+    }
+
+    function renderSubtitles(){
+      subtitleList.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      state.lines.forEach((line, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'subtitle-item';
+        btn.setAttribute('role','listitem');
+        btn.dataset.index = String(idx);
+        const parts = tokenizeEnglish(line.en);
+        const enTokensHtml = parts.map(p => {
+          if (/^\s+$/.test(p)) return p.replace(/ /g,'&nbsp;');
+          const clean = p.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, '');
+          if (!clean) return p;
+          return `<span class="word" data-word="${clean.toLowerCase()}">${p}</span>`;
+        }).join('');
+        btn.innerHTML = `
+          <div class="en-wrap"><div class="en-tokens">${enTokensHtml}</div><div class="ipa"></div></div>
+          <div class="zh"></div>
+          <div class="dictation">
+            <input class="dictation-input" type="text" placeholder="听写：输入后回车比对" data-idx="${idx}" />
+            <div class="result"></div>
+            <div class="answer" style="display:none">正确答案：${line.en}</div>
+          </div>
+          <div class="time"></div>
+        `;
+        btn.querySelector('.zh').textContent = line.zh;
+        btn.querySelector('.ipa').textContent = line.ipa || '';
+        btn.querySelector('.time').textContent = `${fmtTime(line.start)} → ${fmtTime(line.end)}`;
+        btn.querySelectorAll('.word').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const w = el.dataset.word || el.textContent;
+            showWordPopover(w);
+          });
+        });
+        const input = btn.querySelector('.dictation-input');
+        input.addEventListener('click', (e)=>e.stopPropagation());
+        input.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const user = normalizeTextForCompare(input.value);
+          const target = normalizeTextForCompare(line.en);
+          const result = btn.querySelector('.result');
+          const ans = btn.querySelector('.answer');
+          if (!user){ result.textContent = '请输入后再回车'; result.style.color = 'rgba(15,23,42,.7)'; return; }
+          if (user === target){ result.textContent = '正确'; result.style.color = 'var(--success)'; ans.style.display = 'none'; }
+          else { result.textContent = '不一致（已显示答案）'; result.style.color = 'var(--danger)'; ans.style.display = 'block'; }
+        });
+        btn.addEventListener('click', () => { setActiveIndex(idx, { seek: true, scroll: false }); safePlay(); });
+        frag.appendChild(btn);
+      });
+      subtitleList.appendChild(frag);
+      updateSubtitleActiveUI();
+    }
+
+    function updateSubtitleActiveUI(){
+      const items = $$('.subtitle-item');
+      items.forEach((el) => {
+        const idx = Number(el.dataset.index);
+        el.classList.toggle('active', idx === state.activeIndex);
+      });
+      if (state.activeIndex >= 0 && state.lines[state.activeIndex]){
+        const line = state.lines[state.activeIndex];
+        nowLine.textContent = `当前句：${line.en}`;
+        nowTime.textContent = `时间：${fmtTime(line.start)} → ${fmtTime(line.end)}`;
+      } else {
+        nowLine.textContent = '当前句：-';
+        nowTime.textContent = '时间：-';
+      }
+    }
+
+    function scrollActiveIntoView(){
+      const el = subtitleList.querySelector(`.subtitle-item[data-index="${state.activeIndex}"]`);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const parentRect = subtitleList.getBoundingClientRect();
+      const isVisible = rect.top >= parentRect.top && rect.bottom <= parentRect.bottom;
+      if (!isVisible){ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }
+
+    function setActiveIndex(idx, { seek, scroll }){
+      const next = clamp(idx, -1, state.lines.length - 1);
+      state.activeIndex = next;
+      updateSubtitleActiveUI();
+      if (scroll) scrollActiveIntoView();
+      if (seek && next >= 0){
+        const t = state.lines[next].start + 0.01;
+        video.currentTime = t;
+      }
+    }
+
+    function findIndexByTime(t){
+      const lines = state.lines;
+      for (let i=0;i<lines.length;i++){
+        if (t >= lines[i].start && t < lines[i].end) return i;
+      }
+      let best = -1; let bestDist = Infinity;
+      for (let i=0;i<lines.length;i++){
+        const d = Math.abs(lines[i].start - t);
+        if (d < bestDist){bestDist = d; best = i;}
+      }
+      return best;
+    }
+
+    function jumpToIndex(idx){ if (!state.lines.length) return; setActiveIndex(idx, { seek: true, scroll: true }); safePlay(); }
+
+    function pickIpaAndAudio(phonetics){
+      const res = { ukIpa: '', usIpa: '', ukAudio: '', usAudio: '', };
+      if (!Array.isArray(phonetics)) return res;
+      const items = phonetics.filter(p => p && (p.audio || p.text));
+      const UK_HINTS = ['uk', 'gb', 'british', 'london', 'oxford'];
+      const US_HINTS = ['us', 'american', 'nauc', 'new york'];
+      function isUk(p) { const str = JSON.stringify(p).toLowerCase(); return UK_HINTS.some(h => str.includes(h)); }
+      function isUs(p) { const str = JSON.stringify(p).toLowerCase(); return US_HINTS.some(h => str.includes(h)); }
+      for (const p of items) {
+        if (p.audio) {
+          if (!res.ukAudio && isUk(p)) res.ukAudio = p.audio;
+          if (!res.usAudio && isUs(p)) res.usAudio = p.audio;
+        }
+        if (p.text) {
+          if (!res.ukIpa && isUk(p)) res.ukIpa = p.text;
+          if (!res.usIpa && isUs(p)) res.usIpa = p.text;
+        }
+      }
+      return res;
+    }
+
+    function extractMeanings(entry){
+      const defs = [];
+      const meanings = entry && entry.meanings;
+      if (!Array.isArray(meanings)) return defs;
+      for (const m of meanings){
+        const part = m.partOfSpeech ? `${m.partOfSpeech}: ` : '';
+        const d0 = m.definitions && m.definitions[0];
+        if (d0 && d0.definition){ defs.push(part + d0.definition); }
+        if (defs.length >= 3) break;
+      }
+      return defs;
+    }
+
+    async function queryDictionary(word){
+      const w = (word || '').toLowerCase();
+      if (!w) throw new Error('empty word');
+      if (dictCache[w]) return dictCache[w];
+      const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w)}`;
+      const res = await fetch(url);
+      if (!res.ok){ throw new Error('查词失败'); }
+      const data = await res.json();
+      const entry = Array.isArray(data) ? data[0] : null;
+      const pa = pickIpaAndAudio(entry && entry.phonetics);
+      const defs = extractMeanings(entry);
+      const out = { word: w, ukIpa: pa.ukIpa || '', usIpa: pa.usIpa || '', ukAudio: pa.ukAudio || '', usAudio: pa.usAudio || '', meanings: defs, fetchedAt: Date.now(), };
+      dictCache[w] = out;
+      lsSetJSON(LS_KEYS.dictCache, dictCache);
+      return out;
+    }
+
+    let audioPlayer = new Audio();
+    audioPlayer.preload = 'none';
+
+    function playAudio(url){
+      if (!url){ setStatus('该口音暂无音频'); return; }
+      try{ audioPlayer.pause(); audioPlayer.src = url; audioPlayer.currentTime = 0; audioPlayer.play().catch(()=>setStatus('播放失败（可能被浏览器拦截）')); }
+      catch { setStatus('播放失败'); }
+    }
+
+    function renderWordPopover(dict){
+      wpWord.textContent = dict.word;
+      const uk = dict.ukIpa ? `UK ${dict.ukIpa}` : 'UK -';
+      const us = dict.usIpa ? `US ${dict.usIpa}` : 'US -';
+      wpIpa.textContent = `${uk}   |   ${us}`;
+      wpMeaning.textContent = dict.meanings && dict.meanings.length ? dict.meanings.join('\n') : '暂无释义';
+      let btnWrap = wordPopover.querySelector('[data-audio-wrap]');
+      if (!btnWrap){
+        btnWrap = document.createElement('div');
+        btnWrap.dataset.audioWrap = '1'; btnWrap.style.display = 'flex'; btnWrap.style.gap = '10px'; btnWrap.style.marginTop = '10px';
+        btnWrap.innerHTML = `<button class="btn" id="wpPlayUk" type="button" style="padding:10px 12px; box-shadow:none">英音</button><button class="btn" id="wpPlayUs" type="button" style="padding:10px 12px; box-shadow:none">美音</button><span id="wpAudioHint" style="align-self:center; font-size:12px; color: rgba(15,23,42,.62)"></span>`;
+        wordPopover.appendChild(btnWrap);
+      }
+      const playUk = $('#wpPlayUk'); const playUs = $('#wpPlayUs'); const audioHint = $('#wpAudioHint');
+      const ukOk = !!dict.ukAudio; const usOk = !!dict.usAudio;
+      if (playUk){ playUk.disabled = !ukOk; playUk.style.opacity = ukOk ? '1' : '.45'; playUk.style.cursor = ukOk ? 'pointer' : 'not-allowed'; playUk.onclick = () => ukOk ? playAudio(dict.ukAudio) : setStatus('英音音频未标注/不存在'); }
+      if (playUs){ playUs.disabled = !usOk; playUs.style.opacity = usOk ? '1' : '.45'; playUs.style.cursor = usOk ? 'pointer' : 'not-allowed'; playUs.onclick = () => usOk ? playAudio(dict.usAudio) : setStatus('美音音频未标注/不存在'); }
+      if (audioHint){ if (ukOk && usOk) audioHint.textContent = ''; else if (!ukOk && !usOk) audioHint.textContent = '该词条未提供可判定的英/美音频'; else if (!ukOk) audioHint.textContent = '缺少英音'; else if (!usOk) audioHint.textContent = '缺少美音'; }
+      const inBook = !!state.vocab[dict.word];
+      wpAddBtn.style.display = inBook ? 'none' : ''; wpRemoveBtn.style.display = inBook ? '' : 'none';
+      wpAddBtn.dataset.word = dict.word; wpRemoveBtn.dataset.word = dict.word; wpAddBtn.dataset.payload = JSON.stringify(dict);
+    }
+
+    async function showWordPopover(word){
+      const w = (word || '').toLowerCase(); if (!w) return;
+      wordPopover.classList.add('show'); wpWord.textContent = w; wpIpa.textContent = '查询中…'; wpMeaning.textContent = '请稍候';
+      try{ const dict = await queryDictionary(w); renderWordPopover(dict); }
+      catch (e){ wpIpa.textContent = '—'; wpMeaning.textContent = '查词失败（可能网络问题或词条不存在）'; wpAddBtn.style.display = 'none'; wpRemoveBtn.style.display = 'none'; }
+    }
+
+    if (wpCloseBtn) wpCloseBtn.addEventListener('click', () => wordPopover.classList.remove('show'));
+    if (wpAddBtn) wpAddBtn.addEventListener('click', () => {
+      try{
+        const payload = wpAddBtn.dataset.payload ? JSON.parse(wpAddBtn.dataset.payload) : null;
+        if (!payload || !payload.word) return;
+        state.vocab[payload.word] = { word: payload.word, ukIpa: payload.ukIpa, usIpa: payload.usIpa, ukAudio: payload.ukAudio, usAudio: payload.usAudio, meanings: payload.meanings, addedAt: Date.now() };
+        persistVocab(); renderWordPopover(payload); setStatus(`已加入生词本：${payload.word}`);
+      } catch {}
+    });
+    if (wpRemoveBtn) wpRemoveBtn.addEventListener('click', () => {
+      const w = (wpRemoveBtn.dataset.word || wpWord.textContent || '').toLowerCase(); if (!w) return;
+      delete state.vocab[w]; persistVocab(); wpAddBtn.style.display = ''; wpRemoveBtn.style.display = 'none'; setStatus(`已移除：${w}`);
+    });
+
+    function renderVocabDrawer(){
+      const words = Object.keys(state.vocab || {}).sort((a,b)=> (state.vocab[b].addedAt||0)-(state.vocab[a].addedAt||0));
+      vocabMeta.textContent = `${words.length} 个`; vocabList.innerHTML = '';
+      for (const w of words){
+        const item = state.vocab[w]; const div = document.createElement('div'); div.className = 'vocab-item';
+        const meaning = (item.meanings && item.meanings.length) ? item.meanings[0] : '';
+        div.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px"><div><div class="w">${w}</div><div class="m">${meaning}</div><div class="m" style="font-family: var(--mono)">UK ${item.ukIpa||'-'} | US ${item.usIpa||'-'}</div></div><div style="display:flex; flex-direction:column; gap:8px"><button class="mini-btn" data-play="uk" data-word="${w}">英音</button><button class="mini-btn" data-play="us" data-word="${w}">美音</button><button class="mini-btn" data-remove="1" data-word="${w}">移除</button></div></div>`;
+        vocabList.appendChild(div);
+      }
+      vocabList.querySelectorAll('button[data-remove]').forEach(btn=>{ btn.addEventListener('click', () => { const w = btn.dataset.word; delete state.vocab[w]; persistVocab(); renderVocabDrawer(); }); });
+      vocabList.querySelectorAll('button[data-play]').forEach(btn=>{ btn.addEventListener('click', () => { const w = btn.dataset.word; const kind = btn.dataset.play; const item = state.vocab[w]; if (!item) return; playAudio(kind==='uk' ? item.ukAudio : item.usAudio); }); });
+    }
+
+    if (openVocabBtn) openVocabBtn.addEventListener('click', () => { renderVocabDrawer(); vocabDrawer.classList.add('show'); });
+    if (vocabCloseBtn) vocabCloseBtn.addEventListener('click', () => vocabDrawer.classList.remove('show'));
+    if (vocabExportBtn) vocabExportBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.vocab, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'vocabBook.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    function safePlay(){ const p = video.play(); if (p && typeof p.catch === 'function'){ p.catch(()=>{}); } }
+    function toggleBtnPressed(btn, pressed){ btn.setAttribute('aria-pressed', pressed ? 'true' : 'false'); btn.classList.toggle('on', !!pressed); }
+
+    prevBtn.addEventListener('click', () => jumpToIndex(state.activeIndex - 1));
+    nextBtn.addEventListener('click', () => jumpToIndex(state.activeIndex + 1));
+    replayBtn.addEventListener('click', () => { if (state.activeIndex < 0) return; video.currentTime = state.lines[state.activeIndex].start + 0.01; safePlay(); });
+    $$('.speed').forEach((btn) => { btn.addEventListener('click', () => { const rate = Number(btn.dataset.rate); if (!Number.isFinite(rate)) return; video.playbackRate = rate; $$('.speed').forEach(b => b.setAttribute('aria-pressed','false')); btn.setAttribute('aria-pressed','true'); setStatus(`速度 ${rate}x`); }); });
+    loopSentenceBtn.addEventListener('click', () => { state.loopSentence = !state.loopSentence; toggleBtnPressed(loopSentenceBtn, state.loopSentence); setStatus(state.loopSentence ? '单句循环：开' : '单句循环：关'); });
+    abSetABtn.addEventListener('click', () => { state.ab.a = video.currentTime; setStatus(`A 点已设置：${fmtTime(state.ab.a)}`); });
+    abSetBBtn.addEventListener('click', () => { state.ab.b = video.currentTime; if (state.ab.a != null && state.ab.b != null && state.ab.b < state.ab.a){ const tmp = state.ab.a; state.ab.a = state.ab.b; state.ab.b = tmp; } setStatus(`B 点已设置：${fmtTime(state.ab.b)}`); });
+    abToggleBtn.addEventListener('click', () => { const canEnable = state.ab.a != null && state.ab.b != null && (state.ab.b - state.ab.a) > 0.15; if (!state.ab.enabled){ if (!canEnable){ setStatus('请先设置 A/B（间隔至少 0.15s）'); return; } } state.ab.enabled = !state.ab.enabled; toggleBtnPressed(abToggleBtn, state.ab.enabled); setStatus(state.ab.enabled ? `A-B 复读：开（${fmtTime(state.ab.a)} → ${fmtTime(state.ab.b)}）` : 'A-B 复读：关'); });
+    abClearBtn.addEventListener('click', () => { state.ab.a = null; state.ab.b = null; state.ab.enabled = false; toggleBtnPressed(abToggleBtn, false); setStatus('已清除 A/B'); });
+    ipaToggle.addEventListener('click', () => { const next = ipaToggle.getAttribute('aria-checked') !== 'true'; ipaToggle.setAttribute('aria-checked', next ? 'true' : 'false'); subtitlesPanel.dataset.showIpa = next ? 'true' : 'false'; setStatus(next ? '音标显示：开' : '音标显示：关'); });
+    fileInput.addEventListener('change', () => { const file = fileInput.files && fileInput.files[0]; if (!file) return; const url = URL.createObjectURL(file); video.src = url; setStatus(`已加载视频：${file.name}`); video.currentTime = 0; });
+    srtInput.addEventListener('change', () => { const file = srtInput.files && srtInput.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { const text = e.target.result; const newLines = parseSrt(text); if (newLines.length > 0) { setLines(newLines); setStatus(`已导入字幕：${file.name} (${newLines.length} 句)`); aiSaveBtn.disabled = true; aiExportSrtBtn.disabled = true; aiExportVttBtn.disabled = true; } else { setStatus('字幕解析失败，请检查文件格式是否为标准 SRT'); } }; reader.readAsText(file); });
+
+    async function pollTask(taskId){ while (true){ const res = await fetch(`${BACKEND}/api/task/${taskId}`); if (!res.ok){ throw new Error(`任务查询失败：${res.status}`); } const t = await res.json(); aiStatus.textContent = `AI：${t.status}`; setAiProgress(t.progress || 0, t.message || ''); if (t.status === 'failed'){ throw new Error(t.message || '识别失败'); } if (t.status === 'completed'){ return t; } await new Promise(r => setTimeout(r, 800)); } }
+    async function loadSubtitlesFromBackend(taskId){ const res = await fetch(`${BACKEND}/api/task/${taskId}/subtitles`); if (!res.ok){ throw new Error('字幕尚未就绪'); } const lines = await res.json(); setLines(lines.map(l => ({ start: Number(l.start), end: Number(l.end), en: l.en || '', zh: l.zh || '', ipa: '' }))); aiSaveBtn.disabled = false; aiExportSrtBtn.disabled = false; aiExportVttBtn.disabled = false; }
+    async function saveSubtitlesToBackend(){ if (!currentTaskId) return; const payload = state.lines.map(l => ({ start: l.start, end: l.end, en: l.en, zh: l.zh })); const res = await fetch(`${BACKEND}/api/task/${currentTaskId}/subtitles`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!res.ok) throw new Error('保存失败'); setStatus('已保存字幕到后端'); }
+    function downloadExport(format){ if (!currentTaskId) return; const url = `${BACKEND}/api/task/${currentTaskId}/export/${format}`; const a = document.createElement('a'); a.href = url; a.download = `subtitle.${format}`; document.body.appendChild(a); a.click(); a.remove(); }
+
+    aiGenerateBtn.addEventListener('click', async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file){
+        setStatus('请先选择本地视频');
+        return;
+      }
+      if (file.size > MAX_BYTES){
+        setStatus('视频文件超过 2GB 限制');
+        return;
+      }
+
+      showAiMeter(true);
+      aiStatus.textContent = 'AI：上传中';
+      setAiProgress(0, '准备上传…');
+      setUploadProgress(0);
+      aiSaveBtn.disabled = true;
+      aiExportSrtBtn.disabled = true;
+      aiExportVttBtn.disabled = true;
+
+      aiGenerateBtn.disabled = true;
+      aiGenerateBtn.textContent = 'AI 生成中…';
+
+      try{
+        let backendOk = false;
+        try {
+          const health = await fetch(`${BACKEND}/api/health`, { mode: 'cors' });
+          backendOk = !!health.ok;
+        } catch {}
+        if (!backendOk) throw new Error('后端离线：请先启动本地后端服务（localhost:8000）');
+
+        const taskId = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', `${BACKEND}/api/upload`);
+          xhr.timeout = 5 * 60 * 1000;
+
+          xhr.upload.onprogress = (e) => {
+            if (e.lengthComputable){
+              const pct = (e.loaded / e.total) * 100;
+              setUploadProgress(pct);
+              if (pct > 0) setAiProgress(2, '上传中…');
+            }
+          };
+
+          xhr.onerror = () => reject(new Error('上传失败：网络错误 / CORS / 后端未启动'));
+          xhr.ontimeout = () => reject(new Error('上传超时：请检查后端或视频过大'));
+
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300){
+              try {
+                const json = JSON.parse(xhr.responseText);
+                if (!json || !json.task_id) return reject(new Error('上传失败：后端未返回 task_id'));
+                resolve(json.task_id);
+              } catch {
+                reject(new Error('上传失败：返回解析错误'));
+              }
+            } else {
+              const detail = xhr.responseText ? `（${xhr.responseText.slice(0, 300)}）` : '';
+              reject(new Error(`上传失败：HTTP ${xhr.status} ${detail}`));
+            }
+          };
+
+          const form = new FormData();
+          form.append('file', file, file.name);
+          xhr.send(form);
+        });
+
+        currentTaskId = taskId;
+        aiStatus.textContent = 'AI：处理中';
+        setAiProgress(5, '已上传，开始处理…');
+
+        await pollTask(taskId);
+        await loadSubtitlesFromBackend(taskId);
+
+        setAiProgress(100, '完成');
+        setStatus('AI 字幕已生成，可编辑并导出');
+      } catch(e){
+        const msg = (e && e.message) ? e.message : String(e);
+        setStatus(`AI 生成失败：${msg}`);
+        aiStatus.textContent = 'AI：失败';
+        setAiProgress(0, msg);
+      } finally {
+        aiGenerateBtn.disabled = false;
+        aiGenerateBtn.textContent = 'AI 生成双语字幕';
+      }
+    });
+    aiSaveBtn.addEventListener('click', async () => { try{ await saveSubtitlesToBackend(); } catch(e){ setStatus(`保存失败：${e.message || e}`); } });
+    aiExportSrtBtn.addEventListener('click', () => downloadExport('srt'));
+    aiExportVttBtn.addEventListener('click', () => downloadExport('vtt'));
+
+    const overlay = $('#overlay'); const startStudyBtn = $('#startStudyBtn');
+    if (startStudyBtn && overlay){ startStudyBtn.addEventListener('click', async () => { try{ video.muted = false; await video.play(); } catch(e){} overlay.classList.add('hidden'); setTimeout(() => overlay.remove(), 450); }); }
+    resetBtn.addEventListener('click', () => { video.pause(); video.currentTime = 0; video.playbackRate = 1; $$('.speed').forEach(b => b.setAttribute('aria-pressed', b.dataset.rate === '1' ? 'true' : 'false')); state.loopSentence = false; toggleBtnPressed(loopSentenceBtn, false); state.ab.a = null; state.ab.b = null; state.ab.enabled = false; toggleBtnPressed(abToggleBtn, false); ipaToggle.setAttribute('aria-checked','false'); subtitlesPanel.dataset.showIpa = 'false'; setActiveIndex(state.lines.length ? 0 : -1, { seek: false, scroll: true }); setStatus('已重置'); });
+
+    function tick(){ const t = video.currentTime; if (state.ab.enabled && state.ab.a != null && state.ab.b != null){ if (t >= state.ab.b){ video.currentTime = state.ab.a + 0.01; } } else if (state.loopSentence && state.activeIndex >= 0){ const line = state.lines[state.activeIndex]; if (line && t >= line.end){ video.currentTime = line.start + 0.01; } } const idx = findIndexByTime(t); if (idx !== -1 && idx !== state.activeIndex){ state.activeIndex = idx; updateSubtitleActiveUI(); if (state.lastHighlight !== idx){ state.lastHighlight = idx; scrollActiveIntoView(); } } state.raf = requestAnimationFrame(tick); }
+    video.addEventListener('play', () => { setStatus('播放中'); if (state.raf == null) state.raf = requestAnimationFrame(tick); });
+    video.addEventListener('pause', () => { setStatus('已暂停'); if (state.raf != null){ cancelAnimationFrame(state.raf); state.raf = null; } });
+    video.addEventListener('loadedmetadata', () => { setStatus('已加载元数据'); if (window.location.search.includes('v=')) return; const t = Number(localStorage.getItem('lastTime_v1') || 0); if (Number.isFinite(t) && t > 0 && t < (video.duration || Infinity)){ video.currentTime = t; } const idx = Number(localStorage.getItem('lastIndex_v1') || -1); if (Number.isFinite(idx) && idx >= 0 && idx < state.lines.length){ state.activeIndex = idx; updateSubtitleActiveUI(); } }, { once: true });
+
+    window.addEventListener('keydown', (e) => { const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : ''; if (tag === 'input' || tag === 'textarea' || tag === 'select') return; if (e.code === 'Space'){ e.preventDefault(); if (video.paused) safePlay(); else video.pause(); } if (e.key === 'ArrowUp'){ e.preventDefault(); jumpToIndex(state.activeIndex - 1); } if (e.key === 'ArrowDown'){ e.preventDefault(); jumpToIndex(state.activeIndex + 1); } if (e.key.toLowerCase() === 'r'){ e.preventDefault(); replayBtn.click(); } if (e.key.toLowerCase() === 'l'){ e.preventDefault(); loopSentenceBtn.click(); } if (e.key.toLowerCase() === 'a'){ e.preventDefault(); abSetABtn.click(); } if (e.key.toLowerCase() === 'b'){ e.preventDefault(); abSetBBtn.click(); } if (e.key.toLowerCase() === 't'){ e.preventDefault(); abToggleBtn.click(); } if (e.key.toLowerCase() === 'c'){ e.preventDefault(); abClearBtn.click(); } });
+
+    window.addEventListener('load', async () => {
+      const hasUrlParams = await initFromUrlParams();
+      if (!hasUrlParams) {
+        // 无 URL 参数时不再注入演示字幕，避免与实际视频不匹配。
+        setLines([]);
+        showSubtitleLoading('请从首页选择视频，或导入字幕（SRT）');
+        setStatus('就绪：等待选择视频');
+      }
+    });
+  </script>
+</body>
+</html>

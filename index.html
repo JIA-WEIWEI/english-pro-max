@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="English Pro">
+  <title>English Learning Home · UI UX Pro Max</title>
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+    :root {
+      --bg: #F8FAFC;
+      --panel: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #2563EB;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+      --radius: 16px;
+      --sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 24px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .logo { width: 42px; height: 42px; background: linear-gradient(135deg, #2563EB, #7C3AED); border-radius: 12px; }
+    .brand h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+
+    /* 页签分类 */
+    .tabs-container {
+      position: sticky;
+      top: 0;
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .tabs {
+      display: flex;
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 20px 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: all 0.2s;
+      min-width: 44px;
+      text-align: center;
+    }
+    .tab:active { opacity: 0.6; }
+    .tab.active { color: var(--primary); }
+
+    /* 视频网格 */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .video-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+
+    @media (hover: hover) {
+      .video-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+      }
+    }
+
+    .focus-mode header, 
+    .focus-mode .cover-wrap img { filter: grayscale(0.2) opacity(0.8); }
+    .focus-mode .video-card { border-color: transparent; box-shadow: none; background: transparent; }
+    .focus-mode .info { padding: 12px 0; }
+    .focus-mode .video-grid { gap: 40px; }
+
+    /* 专注模式按钮 */
+    .mode-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      color: white;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+      z-index: 1000;
+      cursor: pointer;
+      border: none;
+    }
+    .mode-toggle:active { transform: scale(0.9); }
+
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .info { padding: 16px; }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tags { display: flex; gap: 8px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .tag.beginner { background: #DCFCE7; color: #166534; }
+    .tag.intermediate { background: #FEF9C3; color: #854D0E; }
+    .tag.advanced { background: #FEE2E2; color: #991B1B; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 页面过渡动画 */
+    .page-transition {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      z-index: 9999;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .page-transition.active { transform: scaleY(1); transform-origin: top; }
+
+    @media (max-width: 768px) {
+      header { padding-top: 24px; }
+      .video-grid { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-transition" id="transition"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>English Pro Max</h1>
+    </div>
+  </header>
+
+  <nav class="tabs-container">
+    <div class="tabs" id="categoryTabs">
+      <div class="tab active" data-cat="daily">日常场景</div>
+      <div class="tab" data-cat="work">职场沟通</div>
+      <div class="tab" data-cat="movie">影视片段</div>
+      <div class="tab" data-cat="news">新闻资讯</div>
+      <div class="tab" data-cat="travel">旅游出行</div>
+      <div class="tab" data-cat="campus">校园生活</div>
+      <div class="tab" data-cat="growth">个人成长</div>
+    </div>
+  </nav>
+
+  <main class="video-grid" id="videoGrid">
+    <!-- 动态载入卡片 -->
+  </main>
+
+  <button class="mode-toggle" id="modeToggle" aria-label="专注模式" title="专注模式">
+    专注
+  </button>
+
+  <script>
+    const videos = {
+      daily: [
+        { id: 'd1', en: 'Sintel Trailer (CC)', zh: '开源短片预告（精听演示）', level: 'beginner', time: '00:52', video: 'https://media.w3.org/2010/05/sintel/trailer.mp4', srt: 'assets/subtitles/sintel.srt', cover: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400' },
+        { id: 'd2', en: 'Flower (MDN Demo)', zh: '浏览器示例视频（精听演示）', level: 'beginner', time: '00:05', video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', srt: 'assets/subtitles/flower-demo.srt', cover: 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400' },
+        { id: 'd3', en: 'The Art of Small Talk', zh: '寒暄的艺术', level: 'intermediate', time: '00:46', video: 'https://vjs.zencdn.net/v/oceans.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400' }
+      ],
+      work: [
+        { id: 'w1', en: 'Big Buck Bunny Trailer (CC)', zh: '开源动画预告（精听演示）', level: 'intermediate', time: '00:10', video: 'https://media.w3.org/2010/05/bunny/trailer.mp4', srt: 'assets/subtitles/bunny.srt', cover: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400' },
+        { id: 'w2', en: 'Business Presentation Skills', zh: '商务简报演讲技巧', level: 'intermediate', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400' },
+        { id: 'w3', en: 'Negotiating a Contract', zh: '商务合同谈判', level: 'advanced', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1573491919006-da1ae29b70eb?w=400' }
+      ],
+      movie: [
+        { id: 'm1', en: 'Interstellar - Docking Scene', zh: '《星际穿越》对接片段', level: 'advanced', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', srt: 'assets/subtitles/movie.srt', cover: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400' },
+        { id: 'm2', en: 'Classic Disney Animation', zh: '经典迪士尼动画选段', level: 'beginner', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400' }
+      ],
+      news: [
+        { id: 'n1', en: 'Tech Giant Product Launch', zh: '科技巨头产品发布会', level: 'advanced', time: '00:15', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', srt: 'assets/subtitles/news.srt', cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400' },
+        { id: 'n2', en: 'Global Climate Summit Update', zh: '全球气候峰会最新报道', level: 'intermediate', time: '00:15', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackAds.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400' }
+      ],
+      travel: [
+        { id: 't1', en: 'Best Places to Visit in Kyoto', zh: '京都必游景点指南', level: 'beginner', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4', srt: 'assets/subtitles/travel.srt', cover: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400' },
+        { id: 't2', en: 'Airport Check-in Dialogue', zh: '机场值机对话场景', level: 'beginner', time: '00:10', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1436491865332-7a61a109c0f2?w=400' }
+      ],
+      campus: [
+        { id: 'c1', en: 'University Lecture on AI', zh: '大学人工智能讲座', level: 'advanced', time: '00:30', video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4', srt: 'assets/subtitles/campus.srt', cover: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400' },
+        { id: 'c2', en: 'Dorm Life Conversation', zh: '宿舍生活英语口语', level: 'intermediate', time: '00:10', video: 'https://media.w3.org/2010/05/sintel/trailer.mp4', srt: '', cover: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400' }
+      ],
+      growth: [
+        { id: 'g1', en: 'Make Yourself Happier', zh: '让自己更快乐的一件事', level: 'intermediate', time: '00:23', video: 'assets/videos/happier.mp4', srt: 'assets/subtitles/happier.srt', cover: 'https://images.unsplash.com/photo-1512438248247-f0f2a5a8b7f0?w=400' },
+        { id: 'g2', en: 'Lessons on Resilience', zh: '韧性带给我的教训', level: 'advanced', time: '02:07', video: 'assets/videos/resilience.mp4', srt: 'assets/subtitles/resilience.srt', cover: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400' }
+      ]
+    };
+
+    const grid = document.getElementById('videoGrid');
+    const tabs = document.getElementById('categoryTabs');
+    const transition = document.getElementById('transition');
+    const modeToggle = document.getElementById('modeToggle');
+
+    const focusModeKey = 'englishProMax.focusMode';
+    function setFocusMode(on){
+      document.body.classList.toggle('focus-mode', !!on);
+      if (modeToggle) modeToggle.textContent = on ? '正常' : '专注';
+      try { localStorage.setItem(focusModeKey, on ? '1' : '0'); } catch {}
+    }
+    function getFocusMode(){
+      try { return localStorage.getItem(focusModeKey) === '1'; } catch { return false; }
+    }
+
+    setFocusMode(getFocusMode());
+    if (modeToggle) {
+      modeToggle.addEventListener('click', () => {
+        setFocusMode(!document.body.classList.contains('focus-mode'));
+      });
+    }
+
+    function escapeAttr(s){
+      return String(s ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+    }
+
+    function fmtDuration(seconds){
+      const d = Number(seconds);
+      if (!Number.isFinite(d) || d <= 0) return '--:--';
+      const total = Math.round(d);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    // 基于真实 video 元数据缓存时长，避免首页展示与二级页播放不一致
+    const durationCache = new Map();
+
+    function isLocalAssetVideoUrl(videoUrl){
+      const u = String(videoUrl || '');
+      return u.startsWith('assets/videos/');
+    }
+
+    function getDurationByVideoUrl(videoUrl){
+      if (!videoUrl) return Promise.resolve(null);
+      const key = String(videoUrl);
+      if (durationCache.has(key)) return Promise.resolve(durationCache.get(key));
+
+      return new Promise((resolve) => {
+        const el = document.createElement('video');
+        el.preload = 'metadata';
+        el.muted = true;
+        el.playsInline = true;
+        // 只有跨域资源才需要 crossOrigin；本地资源设置它反而可能触发某些环境的限制
+        if (!isLocalAssetVideoUrl(key)) el.crossOrigin = 'anonymous';
+
+        const cleanup = () => {
+          el.removeAttribute('src');
+          el.load();
+        };
+
+        const done = (val) => {
+          durationCache.set(key, val);
+          cleanup();
+          resolve(val);
+        };
+
+        el.addEventListener('loadedmetadata', () => done(el.duration), { once: true });
+        el.addEventListener('error', () => done(null), { once: true });
+
+        try {
+          el.src = key;
+          el.load();
+        } catch {
+          done(null);
+        }
+      });
+    }
+
+    function renderCategory(cat) {
+      const list = videos[cat] || [];
+      grid.style.opacity = '0';
+
+      setTimeout(() => {
+        grid.innerHTML = list.map(v => {
+          const cover = v.cover || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80';
+          // 先渲染占位时长，稍后用真实视频元数据回填
+          const durationText = v.time || '--:--';
+          return `
+          <div class="video-card" onclick="goToPlayer('${escapeAttr(v.id)}', '${escapeAttr(v.video)}', '${escapeAttr(v.srt)}')">
+            <div class="cover-wrap">
+              <img src="${escapeAttr(cover)}"
+                   onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80'"
+                   alt="cover">
+              <div class="duration" data-video="${escapeAttr(v.video)}">${escapeAttr(durationText)}</div>
+            </div>
+            <div class="info">
+              <h3 class="title">${v.en}</h3>
+              <p class="subtitle">${v.zh}</p>
+              <div class="tags">
+                <span class="tag ${v.level}">${v.level}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        }).join('');
+
+        // 异步用真实视频时长回填，确保首页与二级页实际播放一致
+        grid.querySelectorAll('.duration[data-video]').forEach(async (el) => {
+          const url = el.getAttribute('data-video');
+          const dur = await getDurationByVideoUrl(url);
+          if (dur != null) el.textContent = fmtDuration(dur);
+        });
+
+        grid.style.opacity = '1';
+      }, 200);
+    }
+
+    function goToPlayer(id, videoUrl, srtUrl) {
+      // 查找当前点击的视频对象
+      let currentVid = null;
+      for (const cat in videos) {
+        const found = videos[cat].find(v => v.id === id);
+        if (found) { currentVid = found; break; }
+      }
+      if (!currentVid) return;
+
+      const finalVideo = videoUrl || 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+      
+      transition.classList.add('active');
+      
+      setTimeout(async () => {
+        const realDur = await getDurationByVideoUrl(finalVideo);
+        const params = new URLSearchParams({
+          v: finalVideo,
+          s: srtUrl || '',
+          id: id,
+          en: currentVid.en,
+          zh: currentVid.zh,
+          lvl: currentVid.level,
+          dur: realDur != null ? fmtDuration(realDur) : (currentVid.time || ''),
+          cov: currentVid.cover || ''
+        });
+        window.location.href = `english-pro-max.html?${params.toString()}`;
+      }, 500);
+    }
+
+    tabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderCategory(tab.dataset.cat);
+    });
+
+    // 初始渲染
+    renderCategory('daily');
+  </script>
+</body>
+</html>

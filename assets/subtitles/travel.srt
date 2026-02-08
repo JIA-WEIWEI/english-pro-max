@@ -1,0 +1,19 @@
+1
+00:00:00,800 --> 00:00:04,500
+Excuse me, how do I get to the station?
+不好意思，请问去车站怎么走？
+
+2
+00:00:04,700 --> 00:00:08,800
+Go straight and turn left at the next corner.
+直走，然后在下个路口左转。
+
+3
+00:00:09,000 --> 00:00:13,200
+How long does it take to walk there?
+走过去大概需要多久？
+
+4
+00:00:13,400 --> 00:00:17,500
+About ten minutes.
+大约十分钟。

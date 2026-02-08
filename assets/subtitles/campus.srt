@@ -1,0 +1,19 @@
+1
+00:00:00,800 --> 00:00:04,500
+Today we will review the key concepts for the exam.
+今天我们复习考试的核心概念。
+
+2
+00:00:04,700 --> 00:00:08,800
+Please take notes and ask questions anytime.
+请做好笔记，随时提问。
+
+3
+00:00:09,000 --> 00:00:13,200
+Let's start with a simple example.
+我们先从一个简单例子开始。
+
+4
+00:00:13,400 --> 00:00:17,500
+Can anyone explain this in your own words?
+有没有同学能用自己的话解释一下？

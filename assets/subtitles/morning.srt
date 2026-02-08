@@ -1,0 +1,19 @@
+1
+00:00:00,500 --> 00:00:03,500
+Good morning! Let's start the day with simple English.
+早上好！让我们用简单英语开启一天。
+
+2
+00:00:03,800 --> 00:00:07,500
+First, make your bed and open the window.
+首先，整理床铺并打开窗户。
+
+3
+00:00:07,800 --> 00:00:11,500
+Then, wash your face and brush your teeth.
+然后，洗脸并刷牙。
+
+4
+00:00:11,800 --> 00:00:15,000
+Finally, grab breakfast and head out.
+最后，吃早餐然后出门。

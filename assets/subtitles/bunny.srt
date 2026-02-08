@@ -1,0 +1,24 @@
+1
+00:00:00,800 --> 00:00:04,200
+A bright animated scene begins.
+明亮的动画场景开始了。
+
+2
+00:00:04,400 --> 00:00:08,200
+Listen for clear consonants and word endings.
+注意清晰的辅音与词尾发音。
+
+3
+00:00:08,400 --> 00:00:12,200
+Pause after each line and repeat it aloud.
+每句结束后暂停，并大声跟读。
+
+4
+00:00:12,400 --> 00:00:16,500
+Try switching to 0.9x speed if it feels fast.
+如果觉得快，可以切到 0.9x 倍速。
+
+5
+00:00:16,700 --> 00:00:21,000
+Now replay the sentence and copy the rhythm.
+现在重播这一句，模仿语调节奏。

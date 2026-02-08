@@ -1,0 +1,19 @@
+1
+00:00:00,800 --> 00:00:04,000
+Welcome to today's stand-up meeting.
+欢迎参加今天的站会。
+
+2
+00:00:04,200 --> 00:00:08,000
+What did you work on yesterday?
+你昨天做了什么？
+
+3
+00:00:08,200 --> 00:00:12,000
+What will you work on today?
+你今天准备做什么？
+
+4
+00:00:12,200 --> 00:00:16,000
+Any blockers we should know about?
+有没有需要大家帮忙的阻碍？

@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:04,000
+Welcome to this English learning session!
+欢迎来到英语学习环节！
+
+2
+00:00:04,500 --> 00:00:08,000
+Today, let's practice ordering coffee like a native.
+今天，让我们练习像地道母语者一样点咖啡。
+
+3
+00:00:08,500 --> 00:00:12,000
+May I have a large latte with oat milk, please?
+请给我一杯大杯燕麦奶拿铁。
+
+4
+00:00:12,500 --> 00:00:15,000
+Sure, would you like anything else with that?
+好的，还需要点别的吗？
